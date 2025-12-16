@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vix - 简历</title>
+    <style>
+        /* --- 基础设定 (冷色调) --- */
+        :root {
+            --bg-color: #020617; /* 深午夜蓝背景 */
+            --card-bg: rgba(15, 23, 42, 0.7); /* 深色磨砂玻璃，稍微调高不透明度 */
+            --card-border: rgba(56, 189, 248, 0.2); /* 青蓝色边框 */
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-primary: #06b6d4; /* 亮青色 (Cyan) */
+            --accent-secondary: #34d399; /* 极光绿 (Aurora Green) */
+            --glass-blur: blur(20px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- 重点标注样式 --- */
+        .highlight-metric {
+            color: #fff;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0 4px;
+            border-bottom: 2px solid var(--accent-secondary);
+            display: inline-block;
+            line-height: 1.2;
+        }
+        
+        .highlight-text {
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        /* --- 流动背景特效 --- */
+        .background-fx {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 60% 40%, #0f172a 0%, #020617 100%);
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            opacity: 0.5;
+            animation: float 25s infinite alternate ease-in-out;
+            border-radius: 50%;
+        }
+
+        .blob-1 { top: -15%; left: -15%; width: 60vw; height: 60vw; background: #0ea5e9; animation-delay: 0s; opacity: 0.4; }
+        .blob-2 { bottom: -20%; right: -20%; width: 70vw; height: 70vw; background: #059669; animation-delay: -7s; opacity: 0.3; }
+        .blob-3 { top: 50%; left: 30%; width: 50vw; height: 50vw; background: #4f46e5; animation-delay: -15s; opacity: 0.2; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(50px, 30px) scale(1.05) rotate(180deg); }
+            100% { transform: translate(-30px, 80px) scale(0.95) rotate(360deg); }
+        }
+
+        /* --- 布局容器 --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- 头部信息 --- */
+        header {
+            text-align: center;
+            margin-bottom: 70px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .avatar-container {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.4);
+            position: relative;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-color);
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            color: var(--accent-primary);
+            background: rgba(6, 182, 212, 0.1);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.03);
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item:hover {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: var(--accent-primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.2);
+        }
+
+        /* --- 卡片通用样式 --- */
+        section {
+            background: var(--card-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.4);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.6), 0 0 30px rgba(6, 182, 212, 0.15);
+            border-color: var(--accent-primary);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 26px;
+            background: var(--accent-secondary);
+            margin-right: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px var(--accent-secondary);
+        }
+
+        /* --- 内容排版 --- */
+        .content-block { margin-bottom: 35px; }
+        .content-block:last-child { margin-bottom: 0; }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            border-left: 3px solid var(--accent-primary);
+            padding-left: 15px;
+        }
+
+        .role-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
+        .company-time { color: var(--accent-primary); font-weight: 500; font-family: monospace; font-size: 1rem; }
+        .block-subtitle { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; padding-left: 18px; }
+
+        h3 {
+            color: #fff;
+            font-size: 1.15rem;
+            margin: 25px 0 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        h3::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08); margin-left: 15px; }
+
+        ul { list-style: none; padding-left: 5px; }
+        li { position: relative; padding-left: 28px; margin-bottom: 14px; color: var(--text-muted); }
+        li::before { content: '◈'; position: absolute; left: 0; color: var(--accent-primary); font-size: 0.8rem; top: 4px; }
+        strong { color: #e2e8f0; font-weight: 700; }
+
+        .tag-container { display: flex; flex-wrap: wrap; gap: 12px; }
+        .tag {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-primary);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            transition: all 0.3s;
+        }
+        .tag:hover { background: rgba(6, 182, 212, 0.2); box-shadow: 0 5px 15px rgba(6, 182, 212, 0.15); transform: translateY(-2px); }
+
+        /* --- 视频作品集 (核心修改) --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .video-card {
+            /* 使用统一的卡片背景色 */
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            /* 新增：使用 Flex 布局垂直排列视频和标题 */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .video-card:hover {
+            border-color: var(--accent-primary);
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+            /* 可选：给视频底部加一条极细的分割线 */
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .video-title {
+            /* 修改：移除绝对定位和渐变背景，改为块级元素样式 */
+            padding: 15px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: transparent; /* 透明背景，显示卡片底色 */
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1; /* 确保标题区域填充 */
+        }
+
+        /* --- 点击特效 Canvas --- */
+        #click-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); filter: blur(10px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2.2rem; } .container { padding: 40px 15px; } .block-header { flex-direction: column; gap: 5px; border-left: none; padding-left: 0; } .role-title { font-size: 1.2rem; } section { padding: 25px 20px; } }
+    </style>
+</head>
+<body>
+
+    <div class="background-fx">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <canvas id="click-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <div class="avatar-container">
+                <img src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/avatar.jpg" alt="徐玉龙" class="avatar">
+            </div>
+            <h1>Vix</h1>
+            <div class="job-title">AIGC 内容 / AI 视频 / AIGC 应用实践者</div>
+            <div class="contact-info">
+                <span class="contact-item">📱 13244761632</span>
+                <span class="contact-item">📧 2328187422@qq.com</span>
+                <span class="contact-item">💰 期望薪资：<span class="highlight-text">10k+</span></span>
+            </div>
+        </header>
+
+        <section id="position">
+            <h2>个人定位</h2>
+            <ul>
+                <li><strong>AIGC 内容与 AI 视频方向实践者</strong>，具备 <span class="highlight-metric">10 个月以上</span> 真实业务场景中的 <span class="highlight-text">AIGC 落地经验</span>。</li>
+                <li><strong>全链路整合能力</strong>：非科班出身，但长期自主研究。在电商与内容业务中，将 <span class="highlight-text">GPT、Vidu、Suno、Gemini、即梦、可灵</span> 等 AIGC 工具系统性整合。能够独立负责从策划、脚本、视觉生成、视频制作到成片交付的完整模块。</li>
+                <li><strong>价值导向</strong>：关注 AIGC 在 <span class="highlight-text">内容表达、视频叙事与 IP 构建</span> 中的实际价值，而非单点工具使用。</li>
+            </ul>
+        </section>
+
+        <section id="experience">
+            <h2>核心经历</h2>
+            <div class="content-block">
+                <div class="block-header">
+                    <span class="role-title">电商内容 & AIGC 应用负责人（单人负责）</span>
+                    <span class="company-time">2025.03 – 2025.12</span>
+                </div>
+                <p class="block-subtitle">在电商业务中，单人负责多平台内容与 AIGC 视频方向，覆盖抖音、快手、小红书、视频号、淘宝等平台，承担从内容策划到素材交付的完整职责。</p>
+                <h3>1. AIGC 内容与视频模块建设</h3>
+                <ul>
+                    <li>以 <span class="highlight-text">GPT</span> 为核心进行脚本构思、内容拆解、表达优化，形成稳定脚本生成与修改流程。</li>
+                    <li>使用 <span class="highlight-text">Vidu</span> 制作动漫人物图生视频、多参视频，用于内容表达与动画短片。</li>
+                    <li>结合 <span class="highlight-text">本地声音克隆 AI</span> 生成人物音频，实现“画面 + 角色声音”完整呈现。</li>
+                    <li>使用 <span class="highlight-text">Suno</span> 生成音乐素材，制作音乐叙事型动画视频。</li>
+                    <li>使用 <span class="highlight-text">Gemini / 即梦</span> 生成 IP 形象、封面与视觉素材。</li>
+                    <li><strong>成果关键：</strong>累计完成 <span class="highlight-metric">70+</span> AIGC 视频 / 动画 / 内容实例，均有案例。</li>
+                </ul>
+                <h3>2. 冷知识内容实验 & 内容策略调整</h3>
+                <ul>
+                    <li>使用 <span class="highlight-text">AIGC + 美图工具</span> 完成冷知识图文与 Live 图内容。内容方向覆盖动物、厨房、食材等生活向主题。</li>
+                    <li>在内容中自然嵌入产品使用画面，利用内容引流与转化可能。</li>
+                    <li><strong>成果关键：</strong>累计完成 <span class="highlight-metric">46 组</span> 图文 / Live 图实例。根据数据与反馈，判断纯图文效率有限，主动 <span class="highlight-text">调整策略转向视频</span> 与产品表达。</li>
+                </ul>
+                <h3>3. 产品原创视频全流程制作</h3>
+                <ul>
+                    <li>独立完成 <span class="highlight-metric">6 款产品</span> 的原创实拍视频制作。</li>
+                    <li>全流程自主完成：<span class="highlight-text">脚本构思、实景拍摄（泡沫款 / 原液款）、本地音频生成、剪辑特效优化</span>。</li>
+                    <li>视频时长控制在 <span class="highlight-metric">1 分钟以内</span>，在保证完播率的同时完整呈现产品卖点。</li>
+                    <li>在预算与投放条件受限情况下，选择高原创内容作为核心展示素材。视频后期作为产品主图与核心内容资产长期使用。</li>
+                </ul>
+                <h3>4. 广告与投放理解</h3>
+                <ul>
+                    <li>参与抖音广告素材准备与投放测试。理解实拍原创素材在投放中的必要性。</li>
+                    <li>结合投放反馈，对内容表达与结构进行复盘。明确内容质量与预算规模之间的现实关系。</li>
+                </ul>
+                 <h3>5. 学习过程</h3>
+                <ul>
+                     <li>自主调研，自费工具学习。坚持 <span class="highlight-text">实验 → 复盘 → 优化</span> 的迭代方式。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="project">
+            <h2>AIGC IP & 内容叙事项目</h2>
+            <div class="content-block">
+                <div class="block-header">
+                    <span class="role-title">原创 IP「洗洗」AIGC 内容制作</span>
+                </div>
+                <ul>
+                    <li>从 0 策划原创 IP 动画内容方向。初期以角色情绪与形象为核心，完成 <span class="highlight-metric">9 支</span> 角色向短动画。</li>
+                    <li>后续拓展世界观与分篇结构，构建 <span class="highlight-text">轻量级 IP 叙事体系</span>。</li>
+                    <li>技术栈：<span class="highlight-text">GPT (脚本) + Vidu (动画) + Suno (音乐) + Gemini (视觉)</span>。</li>
+                    <li><strong>成果关键：</strong>累计完成 <span class="highlight-metric">28 个</span> AIGC 视频实例。探索 AIGC 在内容叙事、情绪表达与持续创作中的可能性。含 <span class="highlight-metric">2 个</span> 带 IP 纯广告视频。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills-edu">
+            <h2>技能 & 教育背景</h2>
+            <div style="margin-bottom: 30px;">
+                <h3 style="margin-top:0;">AIGC / AI 工具箱</h3>
+                <div class="tag-container">
+                    <span class="tag">GPT</span>
+                    <span class="tag">Claude</span>
+                    <span class="tag">Vidu</span>
+                    <span class="tag">Suno</span>
+                    <span class="tag">Gemini</span>
+                    <span class="tag">即梦</span>
+                    <span class="tag">可灵</span>
+                    <span class="tag">本地声音克隆</span>
+                </div>
+                <p style="margin-top: 15px; color: var(--text-muted);">多模型协作、图生视频、音乐生成、声音克隆等。</p>
+            </div>
+             <div style="margin-bottom: 30px;">
+                <h3 style="margin-top:0;">内容与视频能力</h3>
+                <div class="tag-container">
+                    <span class="tag">脚本策划</span>
+                    <span class="tag">内容结构设计</span>
+                    <span class="tag">视频叙事</span>
+                     <span class="tag">实拍视频制作</span>
+                    <span class="tag">剪辑/特效优化</span>
+                </div>
+            </div>
+            <div>
+                <h3>教育背景与能力背书</h3>
+                <ul>
+                    <li>在校经历｜会计专业</li>
+                    <li>专业部门会计电算化一等奖 / 全校翻打传票竞赛一等奖 / 全校打字竞赛一等奖。</li>
+                    <li>计算机一级（优秀级）/ 1+X 智能财税证书。</li>
+                    <li>已考 C1 驾照，电工低压证（纯兴趣）。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <h2>作品案例展示</h2>
+            <p style="color:var(--text-muted); margin-bottom:20px;">以下为本人AIGC制作精选视频案例，点击即可播放：</p>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <video controls preload="metadata">
+                        <source src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/%E4%BA%91%E9%A1%B6%E7%AF%87.mp4" type="video/mp4">
+                        您的浏览器不支持 Video 标签。
+                    </video>
+                    <div class="video-title">云顶篇</div>
+                </div>
+
+                <div class="video-card">
+                    <video controls preload="metadata">
+                        <source src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/%E4%BA%91%E9%B2%B8%E5%B0%8F%E7%AF%87.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">云鲸小篇</div>
+                </div>
+
+                <div class="video-card">
+                    <video controls preload="metadata">
+                        <source src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/%E6%97%85%E8%A1%8C%E7%AF%87.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">旅行篇</div>
+                </div>
+
+                <div class="video-card">
+                    <video controls preload="metadata">
+                        <source src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/%E6%80%AA%E7%9B%97%E7%AF%87.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">怪盗篇</div>
+                </div>
+
+                <div class="video-card">
+                    <video controls preload="metadata">
+                        <source src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/%E5%96%B7%E6%B3%A1%E6%9C%BA.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">喷泡机</div>
+                </div>
+
+                <div class="video-card">
+                    <video controls preload="metadata">
+                        <source src="https://shipin1234567890.oss-cn-shenzhen.aliyuncs.com/%E6%B4%97%E6%89%8B%E6%B6%B2%E6%9C%BA.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">洗手液机</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('click-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 4 + 1; 
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = Math.random() * 4 - 2;
+                this.color = Math.random() > 0.5 ? '#06b6d4' : '#34d399'; 
+                this.life = 100;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY * 0.98;
+                this.life -= 1.5;
+                if (this.size > 0.2) this.size -= 0.05;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.life / 100;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0 || particles[i].size <= 0.2) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('click', function(e) {
+            for (let i = 0; i < 15; i++) {
+                particles.push(new Particle(e.x, e.y));
+            }
+        });
+
+        const videos = document.querySelectorAll('video');
+        videos.forEach(video => {
+            video.addEventListener('play', () => {
+                videos.forEach(v => {
+                    if (v !== video) {
+                        v.pause();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
